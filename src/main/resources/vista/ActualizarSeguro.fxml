@@ -17,23 +17,26 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="620.0" prefWidth="740.0" stylesheets="@estilos.css"
+<BorderPane prefHeight="620.0" prefWidth="740.0"
             xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="vista.ActualizarSeguroController">
     <center>
-        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+        <ScrollPane fitToWidth="true">
             <content>
                 <VBox spacing="12.0">
                     <padding>
                         <Insets bottom="12.0" left="16.0" right="16.0" top="14.0" />
                     </padding>
                     <children>
-                        <Label styleClass="titulo-principal" text="Actualizar Seguro" />
+                        <Label text="Actualizar Seguro" />
 
                         <!-- Sección 1: Datos actuales del Cliente (editables) -->
-                        <VBox spacing="8.0" styleClass="panel-seccion">
+                        <VBox spacing="8.0">
+                            <padding>
+                                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                            </padding>
                             <children>
-                                <Label styleClass="titulo-seccion" text="Datos del Cliente Actual" />
+                                <Label text="Datos del Cliente Actual" />
                                 <GridPane hgap="10.0" vgap="8.0">
                                     <columnConstraints>
                                         <ColumnConstraints minWidth="130.0" prefWidth="140.0" />
@@ -60,9 +63,12 @@
                         </VBox>
 
                         <!-- Sección 2: Datos del Seguro (Código editable; Porcentaje y Descripciones bloqueados) -->
-                        <VBox spacing="8.0" styleClass="panel-seccion">
+                        <VBox spacing="8.0">
+                            <padding>
+                                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                            </padding>
                             <children>
-                                <Label styleClass="titulo-seccion" text="Datos del Seguro" />
+                                <Label text="Datos del Seguro" />
                                 <GridPane hgap="10.0" vgap="8.0">
                                     <columnConstraints>
                                         <ColumnConstraints minWidth="130.0" prefWidth="140.0" />
@@ -83,24 +89,27 @@
                                         <ComboBox fx:id="cmbTipo" maxWidth="1.7976931348623157E308" GridPane.columnIndex="3" GridPane.rowIndex="0" />
 
                                         <Label text="Porcentaje (%):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                        <TextField fx:id="txtPorcentajeCobertura" editable="false" styleClass="campo-bloqueado" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                        <TextField fx:id="txtPorcentajeCobertura" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
                                         <Label text="Estado:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
                                         <ComboBox fx:id="cmbEstado" maxWidth="1.7976931348623157E308" GridPane.columnIndex="3" GridPane.rowIndex="1" />
 
                                         <Label text="Descripción general:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                                        <TextArea fx:id="txtDescGeneral" editable="false" prefRowCount="2" styleClass="campo-bloqueado" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" />
+                                        <TextArea fx:id="txtDescGeneral" editable="false" prefRowCount="2" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" />
 
                                         <Label text="Descripción detallada:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                                        <TextArea fx:id="txtDescDetallada" editable="false" prefRowCount="2" styleClass="campo-bloqueado" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3" />
+                                        <TextArea fx:id="txtDescDetallada" editable="false" prefRowCount="2" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3" />
                                     </children>
                                 </GridPane>
                             </children>
                         </VBox>
 
                         <!-- Sección 3: Datos específicos según tipo (RF6) -->
-                        <VBox spacing="8.0" styleClass="panel-seccion">
+                        <VBox spacing="8.0">
+                            <padding>
+                                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
+                            </padding>
                             <children>
-                                <Label styleClass="titulo-seccion" text="Datos específicos según tipo" />
+                                <Label text="Datos específicos según tipo" />
                                 <GridPane hgap="10.0" vgap="8.0">
                                     <columnConstraints>
                                         <ColumnConstraints minWidth="195.0" prefWidth="205.0" />
@@ -141,7 +150,7 @@
                 <Insets bottom="12.0" left="16.0" right="16.0" top="10.0" />
             </padding>
             <children>
-                <Label fx:id="lblPrimaEstimada" styleClass="label-prima" text="Prima mensual estimada: $0" />
+                <Label fx:id="lblPrimaEstimada" text="Prima mensual estimada: $0" />
                 <Region HBox.hgrow="ALWAYS" />
                 <Button mnemonicParsing="false" onAction="#onVolver" text="Volver" />
                 <Button mnemonicParsing="false" onAction="#onGuardar" text="Actualizar" />
