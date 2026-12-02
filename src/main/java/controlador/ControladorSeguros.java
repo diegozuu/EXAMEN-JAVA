@@ -1,6 +1,6 @@
 package controlador;
 
-import bd.Conexion;
+import bd.CONEXIONBD;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -64,7 +64,7 @@ public class ControladorSeguros {
         }
 
         String sql = "INSERT INTO cliente (rut, nombre_completo, telefono, correo) VALUES (?, ?, ?, ?)";
-        try (Connection conn = Conexion.getConnection()) {
+        try (Connection conn = CONEXIONBD.getConnection()) {
             if (conn == null) throw new SQLException("No hay conexión con la base de datos MySQL.");
             try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
                 ps.setString(1, rutNormalizado);
@@ -92,7 +92,7 @@ public class ControladorSeguros {
         }
 
         String sql = "UPDATE cliente SET rut = ?, nombre_completo = ?, telefono = ?, correo = ? WHERE id = ?";
-        try (Connection conn = Conexion.getConnection()) {
+        try (Connection conn = CONEXIONBD.getConnection()) {
             if (conn == null) throw new SQLException("No hay conexión con la base de datos MySQL.");
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, rutNormalizado);
@@ -110,7 +110,7 @@ public class ControladorSeguros {
         if (rut == null || rut.trim().isEmpty()) return null;
         String rutNorm = normalizarRut(rut);
         String sql = "SELECT id, rut, nombre_completo, telefono, correo FROM cliente WHERE rut = ?";
-        try (Connection conn = Conexion.getConnection()) {
+        try (Connection conn = CONEXIONBD.getConnection()) {
             if (conn == null) return null;
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, rutNorm);
@@ -133,7 +133,7 @@ public class ControladorSeguros {
     public List<Cliente> listarClientes() {
         List<Cliente> lista = new ArrayList<>();
         String sql = "SELECT id, rut, nombre_completo, telefono, correo FROM cliente ORDER BY nombre_completo ASC";
-        try (Connection conn = Conexion.getConnection()) {
+        try (Connection conn = CONEXIONBD.getConnection()) {
             if (conn == null) return lista;
             try (PreparedStatement ps = conn.prepareStatement(sql);
                  ResultSet rs = ps.executeQuery()) {
@@ -174,7 +174,7 @@ public class ControladorSeguros {
 
     public boolean existeCodigoPoliza(String codigo) throws SQLException {
         String sql = "SELECT 1 FROM poliza_seguro WHERE codigo = ?";
-        try (Connection conn = Conexion.getConnection()) {
+        try (Connection conn = CONEXIONBD.getConnection()) {
             if (conn == null) throw new SQLException("Sin conexión a MySQL.");
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, codigo.trim().toUpperCase());
@@ -187,7 +187,7 @@ public class ControladorSeguros {
 
     public boolean existeCodigoPolizaEnOtroRegistro(String codigo, int idExcluir) throws SQLException {
         String sql = "SELECT 1 FROM poliza_seguro WHERE codigo = ? AND id <> ?";
-        try (Connection conn = Conexion.getConnection()) {
+        try (Connection conn = CONEXIONBD.getConnection()) {
             if (conn == null) throw new SQLException("Sin conexión a MySQL.");
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, codigo.trim().toUpperCase());
@@ -201,7 +201,7 @@ public class ControladorSeguros {
 
     public String sugerirSiguienteCodigo() {
         String sql = "SELECT codigo FROM poliza_seguro ORDER BY id DESC LIMIT 1";
-        try (Connection conn = Conexion.getConnection()) {
+        try (Connection conn = CONEXIONBD.getConnection()) {
             if (conn != null) {
                 try (PreparedStatement ps = conn.prepareStatement(sql);
                      ResultSet rs = ps.executeQuery()) {
@@ -248,7 +248,7 @@ public class ControladorSeguros {
                 "monto_reembolso_anual_uf, prima_mensual) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-        try (Connection conn = Conexion.getConnection()) {
+        try (Connection conn = CONEXIONBD.getConnection()) {
             if (conn == null) throw new SQLException("No se pudo conectar con MySQL.");
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, poliza.getCodigo());
@@ -320,7 +320,7 @@ public class ControladorSeguros {
                 "monto_reembolso_anual_uf = ?, prima_mensual = ? " +
                 "WHERE id = ?";
 
-        try (Connection conn = Conexion.getConnection()) {
+        try (Connection conn = CONEXIONBD.getConnection()) {
             if (conn == null) throw new SQLException("No se pudo conectar con MySQL.");
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setString(1, polizaEditada.getCodigo());
@@ -378,7 +378,7 @@ public class ControladorSeguros {
         }
 
         String sql = "DELETE FROM poliza_seguro WHERE id = ?";
-        try (Connection conn = Conexion.getConnection()) {
+        try (Connection conn = CONEXIONBD.getConnection()) {
             if (conn == null) throw new SQLException("No se pudo conectar con MySQL.");
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 ps.setInt(1, poliza.getId());
@@ -400,7 +400,7 @@ public class ControladorSeguros {
 
         Map<Integer, Integer> conteoPorCliente = new HashMap<>();
 
-        try (Connection conn = Conexion.getConnection()) {
+        try (Connection conn = CONEXIONBD.getConnection()) {
             if (conn == null) return lista;
             try (PreparedStatement ps = conn.prepareStatement(sql);
                  ResultSet rs = ps.executeQuery()) {
@@ -459,7 +459,7 @@ public class ControladorSeguros {
 
     private int contarPolizasPorCliente(int clienteId) throws SQLException {
         String sql = "SELECT COUNT(*) FROM poliza_seguro WHERE cliente_id = ?";
-        try (Connection conn = Conexion.getConnection();
+        try (Connection conn = CONEXIONBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, clienteId);
             try (ResultSet rs = ps.executeQuery()) {
@@ -470,7 +470,7 @@ public class ControladorSeguros {
 
     private int contarPolizasNoCerradasPorTipo(TipoSeguro tipo) throws SQLException {
         String sql = "SELECT COUNT(*) FROM poliza_seguro WHERE tipo = ? AND estado <> 'CERRADA'";
-        try (Connection conn = Conexion.getConnection();
+        try (Connection conn = CONEXIONBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, tipo.name());
             try (ResultSet rs = ps.executeQuery()) {
@@ -483,7 +483,7 @@ public class ControladorSeguros {
         if (!aplicarReglaR4DescuentoCantidad) return;
         List<Seguro> todas = listarPolizas();
         String sql = "UPDATE poliza_seguro SET prima_mensual = ? WHERE id = ?";
-        try (Connection conn = Conexion.getConnection()) {
+        try (Connection conn = CONEXIONBD.getConnection()) {
             if (conn == null) return;
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
                 for (Seguro s : todas) {
