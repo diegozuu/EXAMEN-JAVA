@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Spinner?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="620.0" prefWidth="740.0" stylesheets="@estilos.css"
+            xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="vista.AgregarSeguroController">
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+            <content>
+                <VBox spacing="12.0">
+                    <padding>
+                        <Insets bottom="12.0" left="16.0" right="16.0" top="14.0" />
+                    </padding>
+                    <children>
+                        <Label styleClass="titulo-principal" text="Agregar Nuevo Seguro" />
+
+                        <!-- Sección 1: Datos del Cliente -->
+                        <VBox spacing="8.0" styleClass="panel-seccion">
+                            <children>
+                                <Label styleClass="titulo-seccion" text="Datos del Cliente" />
+                                <GridPane hgap="10.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="130.0" prefWidth="140.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" prefWidth="180.0" />
+                                        <ColumnConstraints minWidth="115.0" prefWidth="125.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" prefWidth="180.0" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints minHeight="30.0" />
+                                        <RowConstraints minHeight="30.0" />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label text="RUT (ej: 15.482.910-3):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <TextField fx:id="txtClienteRut" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                        <Label text="Nombre completo:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                        <TextField fx:id="txtClienteNombre" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                                        <Label text="Teléfono (9 dígitos):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <TextField fx:id="txtClienteTelefono" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                        <Label text="Correo:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                        <TextField fx:id="txtClienteCorreo" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                                    </children>
+                                </GridPane>
+                            </children>
+                        </VBox>
+
+                        <!-- Sección 2: Datos del Seguro (Código, Porcentaje y Descripciones bloqueados) -->
+                        <VBox spacing="8.0" styleClass="panel-seccion">
+                            <children>
+                                <Label styleClass="titulo-seccion" text="Datos del Seguro" />
+                                <GridPane hgap="10.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="130.0" prefWidth="140.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" prefWidth="180.0" />
+                                        <ColumnConstraints minWidth="115.0" prefWidth="125.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" prefWidth="180.0" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints minHeight="30.0" />
+                                        <RowConstraints minHeight="30.0" />
+                                        <RowConstraints minHeight="54.0" />
+                                        <RowConstraints minHeight="54.0" />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label text="Código:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <TextField fx:id="txtCodigo" editable="false" styleClass="campo-bloqueado" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                        <Label text="Tipo de seguro:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                        <ComboBox fx:id="cmbTipo" maxWidth="1.7976931348623157E308" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                        <Label text="Porcentaje (%):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <TextField fx:id="txtPorcentajeCobertura" editable="false" styleClass="campo-bloqueado" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                        <Label text="Estado inicial:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                        <TextField fx:id="txtEstado" editable="false" styleClass="campo-bloqueado" text="Solicitud" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                                        <Label text="Descripción general:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <TextArea fx:id="txtDescGeneral" editable="false" prefRowCount="2" styleClass="campo-bloqueado" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" />
+
+                                        <Label text="Descripción detallada:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                        <TextArea fx:id="txtDescDetallada" editable="false" prefRowCount="2" styleClass="campo-bloqueado" wrapText="true" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3" />
+                                    </children>
+                                </GridPane>
+                            </children>
+                        </VBox>
+
+                        <!-- Sección 3: Datos específicos según tipo (RF6) -->
+                        <VBox spacing="8.0" styleClass="panel-seccion">
+                            <children>
+                                <Label styleClass="titulo-seccion" text="Datos específicos según tipo" />
+                                <GridPane hgap="10.0" vgap="8.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="195.0" prefWidth="205.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" prefWidth="120.0" />
+                                        <ColumnConstraints minWidth="165.0" prefWidth="175.0" />
+                                        <ColumnConstraints hgrow="ALWAYS" prefWidth="140.0" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints minHeight="30.0" />
+                                        <RowConstraints minHeight="30.0" />
+                                        <RowConstraints minHeight="30.0" />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label text="Básico — Consultas/año (1-12):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <Spinner fx:id="spnTopeConsultas" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                        <Label text="Copago fijo ($2.000-$15.000):" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                        <TextField fx:id="txtCopagoFijo" text="5000" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                                        <Label text="Normal — Especialidades (1-10):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <Spinner fx:id="spnEspecialidades" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                        <CheckBox fx:id="chkUrgenciaDental" selected="true" text="Incluye urgencia dental" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="1" />
+
+                                        <Label text="Premium — Reembolso UF (50-1000):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <Spinner fx:id="spnReembolsoUF" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                        <CheckBox fx:id="chkCoberturaInternacional" selected="true" text="Cobertura internacional" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="2" />
+                                    </children>
+                                </GridPane>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="12.0" left="16.0" right="16.0" top="10.0" />
+            </padding>
+            <children>
+                <Label fx:id="lblPrimaEstimada" styleClass="label-prima" text="Prima mensual estimada: $0" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button mnemonicParsing="false" onAction="#onVolver" text="Volver" />
+                <Button mnemonicParsing="false" onAction="#onGuardar" text="Agregar" />
+            </children>
+        </HBox>
+    </bottom>
+</BorderPane>
