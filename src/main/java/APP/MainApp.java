@@ -1,4 +1,4 @@
-package trabajo3;
+package APP;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
