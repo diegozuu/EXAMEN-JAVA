@@ -6,13 +6,13 @@
 
 | | |
 |---|---|
-| **Integrantes** | 1. _[Diego Molina]_ <br> 2. _[Completar nombre]_ <br> 3. _[Completar nombre]_ |
+| **Integrantes** | 1. _[Diego Molina]_ <br> 2. _[Benjamin Farias]_ <br> 3. _[Jorge Gonzalez]_ |
 | **Negocio** | Corredora de Seguros Médicos VidaPlena |
 | **Tecnologías** | Java 21 · JavaFX 17 + Scene Builder (FXML) · Maven · MySQL (JDBC) |
 
 ---
 
-## 2. Descripción del negocio
+## 2. Caso del negocio
 
 VidaPlena es una corredora de seguros médicos que administra la emisión, actualización y seguimiento de pólizas de salud para clientes particulares, en tres planes: **Básico**, **Normal** y **Premium**.
 
